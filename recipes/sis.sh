@@ -6,6 +6,9 @@
 #   qt-symbian-arm.sis          package "Qt" 4.8.7 (uid 0x2001E61C), the identity a Qt app's SIS depends on
 #   qt-symbian-x32.sis          the same package for the PC image (QtCore, QtGui, QtNetwork, QtSvg, QtXml, QtSql)
 #   qtmobility-x32.sis          package "QtMobility" 1.2.1 (uid 0x2002AC89, needs Qt): the x32 subset the Symbian^4 UI imports (QTM_x32 of package.conf)
+#   qtmobility-arm.sis          package "QtMobility" 1.2.1 for ARM: every module, plug-in and QML import (core's build_qtmobility_sis.sh)
+#   qtcomponents-arm.sis        package "Qt Quick components for Symbian" 1.1.3 (uid 0x200346DE, BSD; build_qtcomponents_sis.sh)
+#   qtwebkit-arm.sis            package "QtWebKit" 4.8.1 (uid 0x200267C2, LGPL-2/BSD; build_qtwebkit_sis.sh)
 # For ARM core's recipe packages it with the LGPL text, Qt's LGPL exception and the source offer inside (\resource\Qt\); for x32
 # the pdk's make_sis does, with the same files. The package versions are the libraries' own (an app declares "Qt >= 4.7.3"),
 # not the release's version.
@@ -33,4 +36,12 @@ if [ "$ARCH" = x32 ]; then
 else
   bash "$QT/build_qt_sis.sh" sis
   cp "$B/qt48/qt-4.8.7.sis" "$B/sis/qt-symbian-arm.sis"
+  # the packages Qt apps declare besides "Qt", built by core's recipes on the same <build>/qt48 tree (each carries its
+  # licence texts and a source offer inside): Qt Mobility 1.2.1, Qt Quick Components for Symbian 1.1.3 (BSD), QtWebKit 4.8.1
+  bash "$QT/build_qtmobility_sis.sh" build sis
+  cp "$B/qt48/qtmobility-1.2.1.sis" "$B/sis/qtmobility-arm.sis"
+  bash "$QT/build_qtcomponents_sis.sh"
+  cp "$B/qt48/qtcomponents-1.1.3.sis" "$B/sis/qtcomponents-arm.sis"
+  bash "$QT/build_qtwebkit_sis.sh"
+  cp "$B/qt48/qtwebkit-4.8.1.sis" "$B/sis/qtwebkit-arm.sis"
 fi
